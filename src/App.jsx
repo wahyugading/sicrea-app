@@ -7,7 +7,8 @@ import { EventDetailPage } from './pages/EventDetailPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { PartnershipPage } from './pages/PartnershipPage';
 import { AboutPage } from './pages/AboutPage';
-import { LoginPage } from './pages/LoginPage';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
 import { UserProfilePage } from './pages/UserProfilePage';
 import { EventRegistrationPage } from './pages/EventRegistrationPage';
 import { EventTicketPage } from './pages/EventTicketPage';
@@ -97,6 +98,11 @@ export default function App() {
     toast.success('Refund ditolak');
   };
 
+  const handleRegister = async ({ name, email, password } = {}) => {
+    toast.success('Registrasi berhasil. Silakan masuk.');
+    handleNavigate('login');
+  };
+
   const isAdminPage = currentPage.startsWith('admin');
   const showHeaderFooter = !isAdminPage;
 
@@ -138,7 +144,7 @@ export default function App() {
         return <LoginPage onLogin={handleLogin} onNavigate={handleNavigate} />;
 
       case 'register':
-        return <LoginPage onLogin={handleLogin} onNavigate={handleNavigate} />;
+        return <RegisterPage onRegister={handleRegister} onNavigate={handleNavigate} />;
 
       case 'profile':
         if (userRole !== 'user') {
@@ -341,7 +347,7 @@ export default function App() {
         );
 
       default:
-        return <HomePage upcomingEvents={mockEvents.slice(0, 6)} recentPortfolio={mockPortfolio.slice(0, 3)} onNavigate={handleNavigate} />;
+        return <HomePage />;
     }
   };
 
