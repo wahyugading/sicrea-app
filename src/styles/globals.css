@@ -559,6 +559,27 @@ body {
   transform: translateY(0);
 }
 
+/* Maroon button with requested colors: background #822021 and text #FAF8F1 */
+.btn-maroon {
+  background: #822021;
+  color: #FAF8F1;
+  border: none;
+  border-radius: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.btn-maroon:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+}
+.btn-maroon:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
 /* Decorative shapes */
 .shape-circle {
   border-radius: 50%;

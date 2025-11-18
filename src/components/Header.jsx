@@ -3,11 +3,8 @@ import { useState } from 'react';
 import { Button } from './ui/button';
 
 export function Header({ currentPage, onNavigate, userRole = 'guest', onLogout }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   const handleNavigate = (page) => {
     onNavigate(page);
-    setMobileMenuOpen(false);
   };
 
   return (
@@ -27,8 +24,8 @@ export function Header({ currentPage, onNavigate, userRole = 'guest', onLogout }
             </span>
           </button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-4">
+          {/* Navigation (visible on all sizes) */}
+          <nav className="flex items-center gap-4 flex-wrap">
             <button 
               onClick={() => handleNavigate('home')}
               className={`font-open-sans px-4 py-2 rounded-playful transition-all ${
@@ -81,8 +78,8 @@ export function Header({ currentPage, onNavigate, userRole = 'guest', onLogout }
             </button>
           </nav>
 
-          {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Auth Buttons (visible on all sizes) */}
+          <div className="flex items-center gap-3 flex-wrap">
             {userRole === 'guest' ? (
               <>
                 <Button 
@@ -94,7 +91,7 @@ export function Header({ currentPage, onNavigate, userRole = 'guest', onLogout }
                 </Button>
                 <Button 
                   onClick={() => handleNavigate('register')}
-                  className="btn-playful"
+                  className="btn-maroon"
                 >
                   Registrasi
                 </Button>
@@ -136,116 +133,10 @@ export function Header({ currentPage, onNavigate, userRole = 'guest', onLogout }
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 hover:bg-pink/30 rounded-playful transition-all hover:scale-105"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-maroon" /> : <Menu className="w-6 h-6 text-maroon" />}
-          </button>
+          {/* Mobile menu button removed — navigation is always visible */}
         </div>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t-2 border-pink">
-            <nav className="flex flex-col gap-2">
-              <button
-                onClick={() => handleNavigate('home')}
-                className={`px-4 py-2 text-left rounded-playful transition-all font-open-sans ${
-                  currentPage === 'home' ? 'bg-pink text-maroon font-semibold shadow-playful' : 'hover:bg-pink/30'
-                }`}
-              >
-                Home
-              </button>
-              <button
-                onClick={() => handleNavigate('events')}
-                className={`px-4 py-2 text-left rounded-playful transition-all font-open-sans ${
-                  currentPage === 'events' ? 'bg-pink text-maroon font-semibold shadow-playful' : 'hover:bg-pink/30'
-                }`}
-              >
-                Events
-              </button>
-              <button
-                onClick={() => handleNavigate('portfolio')}
-                className={`px-4 py-2 text-left rounded-playful transition-all font-open-sans ${
-                  currentPage === 'portfolio' ? 'bg-pink text-maroon font-semibold shadow-playful' : 'hover:bg-pink/30'
-                }`}
-              >
-                Portofolio
-              </button>
-              <button
-                onClick={() => handleNavigate('partnership')}
-                className={`px-4 py-2 text-left rounded-playful transition-all font-open-sans ${
-                  currentPage === 'partnership' ? 'bg-pink text-maroon font-semibold shadow-playful' : 'hover:bg-pink/30'
-                }`}
-              >
-                Partnership
-              </button>
-              <button
-                onClick={() => handleNavigate('about')}
-                className={`px-4 py-2 text-left rounded-playful transition-all font-open-sans ${
-                  currentPage === 'about' ? 'bg-pink text-maroon font-semibold shadow-playful' : 'hover:bg-pink/30'
-                }`}
-              >
-                Tentang Kami
-              </button>
-              
-              <div className="border-t border-border mt-2 pt-2">
-                {userRole === 'guest' ? (
-                  <>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start"
-                      onClick={() => handleNavigate('login')}
-                    >
-                      Login
-                    </Button>
-                    <Button 
-                      className="w-full mt-2 bg-primary hover:bg-primary/90"
-                      onClick={() => handleNavigate('register')}
-                    >
-                      Registrasi
-                    </Button>
-                  </>
-                ) : userRole === 'user' ? (
-                  <>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start"
-                      onClick={() => handleNavigate('profile')}
-                    >
-                      Profil Saya
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full mt-2"
-                      onClick={onLogout}
-                    >
-                      Logout
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button 
-                      variant="ghost" 
-                      className="w-full justify-start"
-                      onClick={() => handleNavigate('admin')}
-                    >
-                      Dashboard Admin
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full mt-2"
-                      onClick={onLogout}
-                    >
-                      Logout
-                    </Button>
-                  </>
-                )}
-              </div>
-            </nav>
-          </div>
-        )}
+        {/* Mobile-specific collapsed menu removed; navigation and auth buttons remain visible across sizes. */}
       </div>
     </header>
   );
