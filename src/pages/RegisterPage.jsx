@@ -165,7 +165,6 @@ export default function RegisterPage({ onRegister, onNavigate, onOAuthSignIn }) 
 
               {error && <p className="text-sm text-destructive">{error}</p>}
 
-              {/* primary button — keep original background, enforce fixed height + font */}
               <Button
                 type="submit"
                 className="w-full h-12 rounded-full text-sm font-medium"
@@ -174,7 +173,6 @@ export default function RegisterPage({ onRegister, onNavigate, onOAuthSignIn }) 
                 {loading ? 'Memproses...' : 'Daftar Sekarang'}
               </Button>
 
-              {/* separator with fixed height so "atau" is exactly centered between buttons */}
               <div className="relative h-6">
                 <div className="absolute inset-0 flex items-center">
                   <span className="flex-1 h-px bg-neutral-200" />
@@ -183,7 +181,6 @@ export default function RegisterPage({ onRegister, onNavigate, onOAuthSignIn }) 
                 </div>
               </div>
 
-              {/* Google button — match height/font of primary, only bg/border differ */}
               <button
                 type="button"
                 onClick={handleGoogleSignUp}
